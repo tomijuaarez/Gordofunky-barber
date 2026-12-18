@@ -310,7 +310,7 @@ blockquote footer{font-size:.86rem;color:var(--dim)}
 /* aparición */
 [data-r]{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 [data-r].si,.sin-js [data-r]{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-foto img{animation:none}.hero-bg{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-foto img{animation:none}}
 </style>
 </head>
 <body class="sin-js">
@@ -334,7 +334,7 @@ blockquote footer{font-size:.86rem;color:var(--dim)}
 <main id="principal">
 
 <section class="hero" id="inicio">
-  <div class="hero-bg" aria-hidden="true"><video muted loop playsinline preload="none" data-src="vip"></video></div>
+  <div class="hero-bg" aria-hidden="true"><video muted autoplay loop playsinline preload="auto" disablepictureinpicture></video></div>
   <figure class="hero-foto" style="--fp:72% 28%"><img src="media/portada.webp" width="1080" height="1920" fetchpriority="high" alt="David “Funky” Gómez cortando con tijera y peine frente al cartel luminoso de la barbería"></figure>
   <div class="wrap hero-in">
     <div class="hero-copy">
@@ -377,7 +377,7 @@ blockquote footer{font-size:.86rem;color:var(--dim)}
 <section class="band" id="vip" aria-labelledby="vip-h">
   <div class="wrap vip">
     <figure class="vip-media" data-r>
-      <video src="media/vip.mp4" poster="media/vip-poster.webp" muted loop playsinline preload="none" aria-label="El servicio VIP completo: vapor, limpieza facial con cepillo y mascarilla"></video>
+      <video src="media/vip.mp4" poster="media/vip-poster.webp" muted autoplay loop playsinline preload="auto" disablepictureinpicture aria-label="El servicio VIP completo: vapor, limpieza facial con cepillo y mascarilla"></video>
       <button type="button" class="vip-pp" aria-label="Pausar el video" aria-pressed="true"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
     </figure>
     <div class="vip-copy">
@@ -613,17 +613,24 @@ blockquote footer{font-size:.86rem;color:var(--dim)}
     try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Argentina/Salta',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(now).map(x=>[x.type,x.value]));d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday);m=(+p.hour%24)*60+(+p.minute)}catch(e){}
     $('#horas').innerHTML=[['Lunes',[1]],['Martes a viernes',[2,3,4,5]],['Sábado',[6]]].map(([n,ds])=>{const r=H[ds[0]];return `<li${ds.includes(d)?' class="hoy"':''}><span>${n}</span><span class="num">${hh(r[0])} a ${hh(r[1])}</span></li>`}).join('');
     const r=H[d];
-    $('#estado').textContent=r&&m>=r[0]&&m<r[1]?'Abierto ahora, hasta las '+hh(r[1]):'Centro de Salta';
+    let est='Centro de Salta';
+    if(r&&m>=r[0]&&m<r[1])est='Abierto ahora, hasta las '+hh(r[1]);
+    else if(r&&m<r[0])est='Abre hoy a las '+hh(r[0]);
+    else{for(let k=1;k<=7;k++){const dd=(d+k)%7;if(H[dd]){est='Abre '+(k===1?'mañana':'el '+N[dd].toLowerCase())+' a las '+hh(H[dd][0]);break}}}
+    $('#estado').textContent=est;
     $('#yr').textContent=now.getFullYear();
   });
 
   safe(()=>{
     const v=$('.vip-media video'),hb=$('.hero-bg video');
-    if(hb&&!matchMedia('(prefers-reduced-motion: reduce)').matches){hb.src=v.getAttribute('src');hb.currentTime=0;hb.play().catch(()=>{})}
-    const pp=$('.vip-pp'),calma=matchMedia('(prefers-reduced-motion: reduce)').matches;let quiere=!calma;
+    [v,hb].forEach(x=>{if(x){x.muted=true;x.defaultMuted=true;x.playsInline=true}});
+    if(hb){hb.src=v.getAttribute('src');hb.play().catch(()=>{})}
+    const pp=$('.vip-pp');let quiere=true;
     const pinta=()=>{pp.setAttribute('aria-pressed',String(quiere));pp.setAttribute('aria-label',quiere?'Pausar el video':'Reproducir el video')};pinta();
     pp.addEventListener('click',()=>{quiere=!quiere;pinta();if(quiere){v.play().catch(()=>{})}else v.pause()});
     if('IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(quiere)v.play().catch(()=>{})}else v.pause()}),{threshold:.25}).observe(v)}else if(quiere)v.play();
+    const empuja=()=>{if(quiere&&v.paused){const r=v.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)v.play().catch(()=>{})}if(hb&&hb.paused)hb.play().catch(()=>{})};
+    ['touchstart','pointerdown','scroll','keydown'].forEach(ev=>addEventListener(ev,empuja,{passive:true}));
   });
 
   safe(()=>{
