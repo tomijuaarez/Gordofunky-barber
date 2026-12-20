@@ -298,10 +298,10 @@ blockquote footer{font-size:.86rem;color:var(--dim)}
 .horas li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;max-width:320px}
 .horas li span{white-space:nowrap}
 .horas li.hoy{color:var(--neon);font-weight:600}
-.visit-media{align-self:stretch;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:420px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--bg2);box-shadow:0 24px 60px -30px rgba(0,0,0,.7)}
+.visit-media{align-self:stretch;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);min-height:440px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--bg2);box-shadow:0 24px 60px -30px rgba(0,0,0,.7)}
 .visit-media figure{position:relative;margin:0;background:var(--bg2)}
 .visit-media figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 65%,rgba(11,26,11,.35));pointer-events:none}
-.visit-media img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 55%}
+.visit-media img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 85%}
 .mapa{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:280px;padding:20px;overflow:hidden;text-decoration:none;color:var(--ink);background:var(--bg2);border-left:1px solid var(--line)}
 .mapa svg.calles{position:absolute;inset:0;width:100%;height:100%}
 .mapa .pin{position:absolute;left:50%;top:42%;width:46px;height:46px;margin:-46px 0 0 -23px;color:var(--neon);filter:drop-shadow(0 0 14px rgba(95,224,138,.55));transition:transform .3s var(--ease)}
@@ -313,7 +313,7 @@ blockquote footer{font-size:.86rem;color:var(--dim)}
 @media (max-width:980px){.visit{grid-template-columns:1fr}}
 @media (max-width:760px){.facts>div{grid-template-columns:1fr;gap:2px}}
 @media (max-width:980px){.visit-media{min-height:460px}}
-@media (max-width:560px){.visit-media{grid-template-columns:1fr;min-height:0}.visit-media figure{aspect-ratio:1/1}.visit-media img{object-position:center 62%}.mapa{min-height:220px;padding:16px;border-left:0;border-top:1px solid var(--line)}.mapa .pin{top:38%}}
+@media (max-width:560px){.visit-media{grid-template-columns:1fr;min-height:0}.visit-media figure{aspect-ratio:4/5}.visit-media img{object-position:center 90%}.mapa{min-height:220px;padding:16px;border-left:0;border-top:1px solid var(--line)}.mapa .pin{top:38%}}
 
 /* cierre y pie */
 .cierre{text-align:center}
@@ -546,7 +546,7 @@ blockquote footer{font-size:.86rem;color:var(--dim)}
       <a class="btn btn-ghost" href="https://maps.app.goo.gl/bWmwNiqu3UpCU9eh8" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Cómo llegar</a>
     </div>
     <div class="visit-media" data-r>
-      <figure><img src="media/fachada.webp" width="720" height="960" loading="lazy" decoding="async" alt="Frente de la barbería en Deán Funes 321, con el poste de barbero en la entrada"></figure>
+      <figure><img src="media/local.webp" width="1080" height="1440" loading="lazy" decoding="async" alt="Cartel luminoso de Gordo Funky Barber Studio dentro del local"></figure>
       <a class="mapa" href="https://maps.app.goo.gl/bWmwNiqu3UpCU9eh8" target="_blank" rel="noopener" aria-label="Abrir Deán Funes 321, Salta, en Google Maps"><svg class="calles" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="400" fill="#0f2213"/><g fill="#14301a"><rect x="-30" y="-20" width="74" height="74" rx="4"/><rect x="-30" y="72" width="74" height="74" rx="4"/><rect x="-30" y="164" width="74" height="74" rx="4"/><rect x="-30" y="256" width="74" height="74" rx="4"/><rect x="-30" y="348" width="74" height="74" rx="4"/><rect x="62" y="-20" width="74" height="74" rx="4"/><rect x="62" y="72" width="74" height="74" rx="4"/><rect x="62" y="164" width="74" height="74" rx="4"/><rect x="62" y="256" width="74" height="74" rx="4"/><rect x="62" y="348" width="74" height="74" rx="4"/><rect x="154" y="-20" width="74" height="74" rx="4"/><rect x="154" y="72" width="74" height="74" rx="4"/><rect x="154" y="164" width="74" height="74" rx="4"/><rect x="154" y="256" width="74" height="74" rx="4"/><rect x="154" y="348" width="74" height="74" rx="4"/><rect x="246" y="-20" width="74" height="74" rx="4"/><rect x="246" y="72" width="74" height="74" rx="4"/><rect x="246" y="164" width="74" height="74" rx="4"/><rect x="246" y="256" width="74" height="74" rx="4"/><rect x="246" y="348" width="74" height="74" rx="4"/><rect x="338" y="-20" width="74" height="74" rx="4"/><rect x="338" y="72" width="74" height="74" rx="4"/><rect x="338" y="164" width="74" height="74" rx="4"/><rect x="338" y="256" width="74" height="74" rx="4"/><rect x="338" y="348" width="74" height="74" rx="4"/></g><g stroke="#2f4a37" stroke-width="18" fill="none"><path d="M-10 168H410M-10 260H410M154-10V410M246-10V410"/></g><g stroke="#e4e0c9" stroke-opacity=".12" stroke-width="2" fill="none"><path d="M-10 168H410M154-10V410"/></g><path d="M-10 330C120 300 260 380 410 320" stroke="#1d3f24" stroke-width="10" fill="none"/></svg><svg class="pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6" fill="#0b1a0b"/></svg><span class="mapa-txt"><b>Deán Funes 321, local 3</b><span>Centro de Salta</span><em>Abrir en Google Maps →</em></span></a>
     </div>
   </div>
